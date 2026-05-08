@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+openai
+langgraph
+langchain
+python-dotenv
+beautifulsoup4
+requests
+playwright
+trafilatura
+newspaper3k
+lxml
+pydantic
+aiohttp
+tldextract
+networkx
+pandas
