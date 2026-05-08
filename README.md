@@ -1,73 +1,138 @@
 # Agentic SEO Audit
 
-An AI-powered SEO auditing platform that analyzes websites for technical SEO issues, content gaps, AI search visibility weaknesses, and generates a prioritized SEO action plan.
+An AI-powered SEO auditing platform that analyzes a website or a supplied URL list, compares it against competitors, evaluates AI search visibility, and returns a prioritized SEO action plan.
 
-Built with Python, FastAPI, React, and OpenAI as a multi-agent workflow system.
+The project is built with Python, FastAPI, React, and OpenAI as a multi-step agentic workflow.
 
-## What It Does
+## What It Accepts
 
-- Runs a technical SEO audit across crawled site pages
-- Compares a target site against competitors to find content gaps
-- Evaluates AI search visibility and LLM readiness
-- Produces a prioritized SEO roadmap with next-step recommendations
+The system accepts:
 
-## Core Analyses
+- A website URL or a list of URLs
+- A target service or category
+- A target market or location
+- 3 to 5 competitor URLs
+
+Example input:
+
+- Website: `https://example.com`
+- Service: `dryer vent cleaning`
+- Market: `Houston, TX`
+- Competitors:
+  - `https://competitor1.com`
+  - `https://competitor2.com`
+  - `https://competitor3.com`
+
+## What It Produces
 
 ### Technical SEO Audit
 
-Checks for:
+The audit checks and reports on:
 
 - Page titles
 - Meta descriptions
 - H1 structure
+- H2 structure
 - Canonical tags
+- Indexability basics
+- Internal links
+- Broken internal links
 - Image alt text
-- Structured data
-- Basic indexability signals
+- Schema and structured data detection
+- Page-speed proxy using response time
+
+Each issue includes:
+
+- Issue
+- URL affected
+- Severity
+- Recommended fix
 
 ### Content Gap Analysis
 
-Identifies:
+The system compares the client site with competitor coverage and identifies:
 
 - Missing service pages
 - Missing location pages
-- Missing FAQs
-- Missing blog opportunities
-- Coverage gaps compared with competitors
+- Missing FAQ topics
+- Missing supporting blog topics
+- Weak or thin content areas
+- Competitor content themes the client does not cover
 
-### AI Search Visibility
+Each gap includes:
 
-Evaluates:
+- Gap
+- Why it matters
+- Recommended page or content asset
+- Priority level
 
+### AI Search / LLM Visibility Analysis
+
+The system evaluates:
+
+- Clear service definitions
+- FAQ-style answers
 - Entity clarity
-- FAQ readiness
+- Local relevance
+- Author and business trust signals
 - Structured data opportunities
-- Trust signals
-- Local SEO relevance
+- Content depth
+- Comparison and problem-solution opportunities
 
-### SEO Roadmap
+### Action Plan
 
-Generates:
+The system returns a prioritized roadmap with:
 
-- Immediate SEO fixes
-- Technical improvements
+- Immediate fixes
+- Technical fixes
 - Content opportunities
 - Internal linking recommendations
-- A 30-day action plan
+- Suggested next 30 days of work
 
-## Workflow
+## Why This Workflow
 
-The backend runs a simple multi-agent pipeline:
+This project uses a plain Python multi-agent workflow orchestrated in FastAPI instead of a heavier orchestration framework.
 
-1. `crawler_agent` collects internal URLs from the target site
-2. `technical_seo_agent` reviews on-page SEO issues
-3. `competitor_agent` extracts competitor heading coverage
-4. `content_gap_agent` finds missing content opportunities
-5. `ai_visibility_agent` evaluates AI search readiness
-6. `recommendation_agent` builds the SEO roadmap
-7. `qa_agent` validates the final structured output
+Why this choice:
 
-For a deeper system diagram, see [architecture/architecture.md](architecture/architecture.md).
+- It keeps each agent easy to inspect and debug
+- It makes agent responsibilities explicit
+- It reduces framework overhead for an early internal tool
+- It still preserves the required agentic structure with clear step-by-step state passing
+
+OpenAI is used for the reasoning-heavy agents:
+
+- `content_gap_agent`
+- `ai_visibility_agent`
+- `recommendation_agent`
+
+Deterministic Python agents handle:
+
+- Crawling
+- Technical SEO checks
+- Competitor page collection
+- Validation and QA
+
+## Agentic Workflow
+
+The backend runs a multi-step workflow with clear module ownership:
+
+1. `crawler_agent`
+   Collects the homepage and internal URLs or uses a provided URL list.
+2. `technical_seo_agent`
+   Audits each page for technical SEO issues and builds a page inventory.
+3. `competitor_agent`
+   Collects competitor page summaries for comparison.
+4. `content_gap_agent`
+   Uses the client inventory and competitor coverage to identify structured gaps.
+5. `ai_visibility_agent`
+   Evaluates AI-search and LLM-readiness signals.
+6. `recommendation_agent`
+   Produces the prioritized roadmap.
+7. `qa_agent`
+   Validates the final response shape and reports warnings and errors.
+
+For the written architecture explanation, see [architecture/architecture.md](architecture/architecture.md).
 
 ## Tech Stack
 
@@ -108,19 +173,12 @@ cd seo-agent-system
 
 ### 2. Set up the backend
 
-Move into the backend folder:
-
 ```bash
 cd backend
-```
-
-Create a virtual environment:
-
-```bash
 python -m venv venv
 ```
 
-Activate it:
+Activate the virtual environment:
 
 Windows:
 
@@ -134,7 +192,7 @@ macOS/Linux:
 source venv/bin/activate
 ```
 
-Install backend dependencies:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -142,7 +200,7 @@ pip install -r requirements.txt
 
 ### 3. Configure environment variables
 
-Create `backend/.env`. You can copy from `backend/.env.example`.
+Create `backend/.env` or copy from `backend/.env.example`.
 
 Example:
 
@@ -151,9 +209,9 @@ OPENAI_API_KEY=your_openai_api_key
 MODEL=gpt-4.1-mini
 ```
 
-`MODEL` is optional. If you leave it out, the backend defaults to `gpt-4.1-mini`.
+`MODEL` is optional. If omitted, the backend defaults to `gpt-4.1-mini`.
 
-### 4. Run the FastAPI backend
+### 4. Run the backend
 
 ```bash
 uvicorn app.main:app --reload
@@ -166,18 +224,13 @@ API:  http://127.0.0.1:8000
 Docs: http://127.0.0.1:8000/docs
 ```
 
-### 5. Set up the frontend
+### 5. Run the frontend
 
-Open a new terminal, then from the project root:
+Open a new terminal from the project root:
 
 ```bash
 cd frontend
 npm install
-```
-
-Start the frontend:
-
-```bash
 npm run dev
 ```
 
@@ -189,33 +242,26 @@ http://localhost:5173
 
 ### 6. Run an audit
 
-Open the frontend in your browser and enter:
+In the UI, provide:
 
-- Website URL
+- Website URL for crawl seeding, or
+- Specific URLs to audit, or both
 - Target service
 - Target market
-- Competitor URLs, one per line
+- 3 to 5 competitor URLs
 
 Then click `Run SEO Audit`.
 
-### Troubleshooting
+## Sample Artifacts
+
+- Written architecture explanation: [architecture/architecture.md](architecture/architecture.md)
+- Sample JSON output: [samples/sample-output.json](samples/sample-output.json)
+- Sample report summary: [samples/sample-output-report.md](samples/sample-output-report.md)
+- Loom walkthrough checklist: [submission/loom-walkthrough-checklist.md](submission/loom-walkthrough-checklist.md)
+
+## Troubleshooting
 
 - If the frontend cannot reach the API, make sure the backend is running on `http://127.0.0.1:8000`.
+- If validation fails on submit, confirm you provided 3 to 5 competitor URLs.
 - If OpenAI requests fail, verify `OPENAI_API_KEY` in `backend/.env` and restart the backend.
 - If you change `MODEL`, restart the backend so the new value is loaded.
-
-## Input and Output
-
-The UI sends:
-
-- `website`
-- `service`
-- `market`
-- `competitors`
-
-The API returns structured audit data for:
-
-- technical SEO issues
-- content gaps
-- AI visibility findings
-- SEO roadmap recommendations

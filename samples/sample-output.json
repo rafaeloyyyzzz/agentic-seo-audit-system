@@ -1,0 +1,225 @@
+{
+  "website": "https://example.com",
+  "urls": [
+    "https://example.com/services/dryer-vent-cleaning",
+    "https://example.com/locations/houston"
+  ],
+  "audit_urls": [
+    "https://example.com",
+    "https://example.com/services/dryer-vent-cleaning",
+    "https://example.com/locations/houston"
+  ],
+  "service": "dryer vent cleaning",
+  "market": "Houston, TX",
+  "competitors": [
+    "https://competitor1.com",
+    "https://competitor2.com",
+    "https://competitor3.com"
+  ],
+  "technical_audit": [
+    {
+      "url": "https://example.com/services/dryer-vent-cleaning",
+      "status_code": 200,
+      "response_time_ms": 1480,
+      "internal_link_count": 6,
+      "broken_internal_links": [],
+      "headings": {
+        "h1": [
+          "Dryer Vent Cleaning in Houston"
+        ],
+        "h2": [
+          "Signs Your Dryer Vent Needs Cleaning",
+          "Why Homeowners in Houston Choose Us"
+        ],
+        "h3": []
+      },
+      "issues": [
+        {
+          "issue": "Meta description is too short",
+          "url_affected": "https://example.com/services/dryer-vent-cleaning",
+          "severity": "Low",
+          "recommended_fix": "Expand the description to better communicate the page value."
+        },
+        {
+          "issue": "No structured data/schema detected",
+          "url_affected": "https://example.com/services/dryer-vent-cleaning",
+          "severity": "Medium",
+          "recommended_fix": "Add schema markup that matches the page type and business context."
+        }
+      ]
+    }
+  ],
+  "content_gaps": {
+    "missing_service_pages": [
+      {
+        "gap": "Missing dryer vent repair page",
+        "why_it_matters": "Competitors target repair-intent searches separately from cleaning queries.",
+        "recommended_asset": "Create a dedicated Dryer Vent Repair service page for Houston.",
+        "priority_level": "High"
+      }
+    ],
+    "missing_location_pages": [
+      {
+        "gap": "No Pasadena TX location page",
+        "why_it_matters": "Nearby-city pages can improve local relevance and service-area visibility.",
+        "recommended_asset": "Create a Pasadena, TX dryer vent cleaning location page.",
+        "priority_level": "Medium"
+      }
+    ],
+    "missing_faq_topics": [
+      {
+        "gap": "No FAQ answering how often a dryer vent should be cleaned",
+        "why_it_matters": "This is a common informational query and supports featured-answer style content.",
+        "recommended_asset": "Add a service FAQ section covering cleaning frequency and fire-risk prevention.",
+        "priority_level": "High"
+      }
+    ],
+    "missing_supporting_blog_topics": [
+      {
+        "gap": "No article covering warning signs of a clogged dryer vent",
+        "why_it_matters": "Competitors use educational content to capture top-of-funnel traffic.",
+        "recommended_asset": "Publish a blog post on warning signs of a clogged dryer vent in Houston homes.",
+        "priority_level": "Medium"
+      }
+    ],
+    "weak_or_thin_content_areas": [
+      {
+        "gap": "Service page has shallow trust and proof content",
+        "why_it_matters": "Thin pages reduce conversion confidence and weaken topic authority.",
+        "recommended_asset": "Expand the service page with process details, FAQs, reviews, and local proof points.",
+        "priority_level": "High"
+      }
+    ],
+    "competitor_content_themes": [
+      {
+        "gap": "Competitors cover fire prevention and energy-efficiency benefits more thoroughly",
+        "why_it_matters": "These themes strengthen relevance for problem-aware searchers and AI summaries.",
+        "recommended_asset": "Add benefit-led sections and supporting articles focused on safety and efficiency outcomes.",
+        "priority_level": "Medium"
+      }
+    ]
+  },
+  "ai_visibility": {
+    "clear_service_definitions": {
+      "status": "Needs improvement",
+      "weaknesses": [
+        "The site does not clearly separate cleaning, repair, and inspection services."
+      ],
+      "recommended_improvements": [
+        "Create dedicated service definitions and make them consistent across navigation and page copy."
+      ]
+    },
+    "faq_style_answers": {
+      "status": "Weak",
+      "weaknesses": [
+        "Pages do not answer common homeowner questions in concise answer-first language."
+      ],
+      "recommended_improvements": [
+        "Add FAQ blocks with direct, scannable answers on service and location pages."
+      ]
+    },
+    "entity_clarity": {
+      "status": "Moderate",
+      "weaknesses": [
+        "Business attributes and coverage area are not repeated consistently enough."
+      ],
+      "recommended_improvements": [
+        "Reinforce business name, service area, and core services across key pages."
+      ]
+    },
+    "local_relevance": {
+      "status": "Needs improvement",
+      "weaknesses": [
+        "There are limited signals connecting the business to Houston-area neighborhoods and adjacent cities."
+      ],
+      "recommended_improvements": [
+        "Add market-specific location content and service-area context."
+      ]
+    },
+    "author_business_trust_signals": {
+      "status": "Weak",
+      "weaknesses": [
+        "Pages lack visible credentials, review proof, and strong business trust markers."
+      ],
+      "recommended_improvements": [
+        "Add trust badges, review snippets, business credentials, and stronger about/contact details."
+      ]
+    },
+    "structured_data_opportunities": {
+      "status": "Weak",
+      "weaknesses": [
+        "The site is missing schema that would help search systems interpret page purpose and business details."
+      ],
+      "recommended_improvements": [
+        "Implement LocalBusiness, Service, and FAQ schema where appropriate."
+      ]
+    },
+    "content_depth": {
+      "status": "Needs improvement",
+      "weaknesses": [
+        "Key service pages do not go deep enough into process, risk, pricing expectations, or proof."
+      ],
+      "recommended_improvements": [
+        "Expand page depth with process sections, FAQs, comparison content, and trust-building details."
+      ]
+    },
+    "comparison_and_problem_solution_content": {
+      "status": "Missing",
+      "weaknesses": [
+        "There is little content helping users compare options or diagnose vent-related problems."
+      ],
+      "recommended_improvements": [
+        "Create comparison pages and problem-solution articles that answer intent-rich questions."
+      ]
+    }
+  },
+  "roadmap": {
+    "immediate_fixes": [
+      {
+        "action": "Add missing schema and expand thin service-page content",
+        "why_it_matters": "This improves both technical clarity and AI visibility quickly.",
+        "priority": "High"
+      }
+    ],
+    "technical_fixes": [
+      {
+        "action": "Improve metadata quality and review page-speed bottlenecks",
+        "why_it_matters": "Metadata quality and page performance affect crawl efficiency and search presentation.",
+        "priority": "Medium"
+      }
+    ],
+    "content_opportunities": [
+      {
+        "action": "Launch repair, FAQ, and nearby-city content",
+        "why_it_matters": "These assets close the largest topical and local coverage gaps.",
+        "priority": "High"
+      }
+    ],
+    "internal_linking_recommendations": [
+      {
+        "action": "Link service, FAQ, location, and blog assets together with intent-based anchor text",
+        "why_it_matters": "This strengthens crawl paths and topical relationships across the site.",
+        "priority": "Medium"
+      }
+    ],
+    "next_30_days": [
+      {
+        "action": "Ship one new service page, one location page, one FAQ update, and two support articles",
+        "why_it_matters": "This creates measurable progress across technical, local, and topical gaps.",
+        "priority": "High"
+      }
+    ]
+  },
+  "qa": {
+    "passed": true,
+    "validated_sections": {
+      "technical_audit": true,
+      "content_gaps": true,
+      "ai_visibility": true,
+      "roadmap": true
+    },
+    "warnings": [],
+    "errors": []
+  },
+  "errors": []
+}
