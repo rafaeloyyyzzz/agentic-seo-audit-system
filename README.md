@@ -1,4 +1,4 @@
-# Agentic SEO Audit + Content Gap System
+# Agentic SEO Audit
 
 An AI-powered SEO auditing platform that analyzes websites for technical SEO issues, content gaps, AI search visibility weaknesses, and generates a prioritized SEO action plan.
 
